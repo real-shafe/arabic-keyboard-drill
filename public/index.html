@@ -41,6 +41,12 @@ html,body{background:var(--bg);color:var(--fg);margin:0}
 [hidden]{display:none!important}
 body{font-family:var(--ui);padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
 .wrap{max-width:760px;margin:0 auto;min-height:100vh;min-height:100dvh;padding-block:calc(10px + .18*var(--t)) calc(var(--gap) + env(safe-area-inset-bottom,0px));display:flex;flex-direction:column;gap:var(--gap)}
+/* top left of the screen: beside the column when there is room, otherwise a row above the title */
+.links{display:flex;gap:16px;font-size:.85rem;line-height:20px;padding-top:max(8px,env(safe-area-inset-top,0px))}
+.links a{color:var(--muted);text-decoration:none}
+.links a:hover,.links a:focus-visible{color:var(--fg);text-decoration:underline}
+.links+.wrap{min-height:calc(100*var(--vh) - 28px)}
+@media (min-width:1120px){.links{position:absolute;top:0;left:max(20px,env(safe-area-inset-left,0px));padding-top:20px}.links+.wrap{min-height:calc(100*var(--vh))}}
 header{display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:12px}
 h1{font-size:1.5rem;line-height:1.2;margin:calc(.041*var(--t)) 0;font-weight:600;letter-spacing:-.01em;text-wrap:balance}
 h1 span{font-family:var(--ar);color:var(--accent);font-weight:700;margin-inline-start:.35em}
@@ -125,6 +131,7 @@ button,label{touch-action:manipulation}
 </style>
 </head>
 <body>
+<nav class="links" aria-label="Site"><a href="https://shafe.dev">← shafe.dev</a><a href="https://github.com/real-shafe/arabic-keyboard-drill">Source</a></nav>
 <div class="wrap">
   <header>
     <div>
